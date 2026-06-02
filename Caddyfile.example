@@ -1,0 +1,35 @@
+# Example Caddyfile for MyBookshelf
+# This should be placed in your Caddy configuration directory
+# and updated with your actual domain name
+
+# Production configuration
+https://yourdomain.com {
+    # Reverse proxy to frontend
+    handle /* {
+        reverse_proxy localhost:3001 {
+            header_uri -Host
+            header_uri -X-Forwarded-*
+        }
+    }
+}
+
+# Alternative: If you want to serve the app on the root domain
+# and API on a /api subdomain path, use this configuration:
+
+# https://yourdomain.com {
+#     # Frontend
+#     handle /* {
+#         reverse_proxy localhost:3001
+#     }
+# }
+
+# Note: This assumes:
+# - Your MyBookshelf frontend is running on localhost:3001
+# - Your backend API is running on localhost:3000
+# - Both are running in Docker containers on the same host
+
+# To use this Caddyfile:
+# 1. Copy it to your Caddy config directory (e.g., /etc/caddy/Caddyfile)
+# 2. Update "yourdomain.com" with your actual domain
+# 3. Restart Caddy: sudo systemctl restart caddy
+# 4. Caddy will automatically get an HTTPS certificate from Let's Encrypt
